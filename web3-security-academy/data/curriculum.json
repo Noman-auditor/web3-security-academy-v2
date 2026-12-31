@@ -1,0 +1,3498 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "Computer & IT Fundamentals",
+      "description": "Computer & IT Fundamentals শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 2,
+      "title": "Programming Academy",
+      "description": "Programming Academy শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 3,
+      "title": "Cryptography",
+      "description": "Cryptography শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 4,
+      "title": "Web & API Security",
+      "description": "Web & API Security শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 5,
+      "title": "Blockchain Fundamentals",
+      "description": "Blockchain Fundamentals শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 6,
+      "title": "Solidity Development",
+      "description": "Solidity Development শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 7,
+      "title": "DeFi Security",
+      "description": "DeFi Security শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 8,
+      "title": "Smart Contract Vulnerabilities",
+      "description": "Smart Contract Vulnerabilities শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 9,
+      "title": "Security Testing Tools",
+      "description": "Security Testing Tools শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 10,
+      "title": "Advanced Ecosystems",
+      "description": "Advanced Ecosystems শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 11,
+      "title": "Auditing & Reporting",
+      "description": "Auditing & Reporting শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    },
+    {
+      "id": 12,
+      "title": "Bug Bounty & Career",
+      "description": "Bug Bounty & Career শেখার জন্য ৫টি structured lesson।",
+      "lesson_count": 5
+    }
+  ],
+  "lessons": [
+    {
+      "id": "m01l01",
+      "module_id": 1,
+      "module": "Computer & IT Fundamentals",
+      "title": "Computer Architecture",
+      "duration": "45–60 min",
+      "explanation": "Computer Architecture হলো Computer & IT Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Computer Architecture” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Computer Architecture শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Computer Architecture নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m01l02",
+      "module_id": 1,
+      "module": "Computer & IT Fundamentals",
+      "title": "Operating Systems",
+      "duration": "45–60 min",
+      "explanation": "Operating Systems হলো Computer & IT Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Operating Systems” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Operating Systems শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Operating Systems নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m01l03",
+      "module_id": 1,
+      "module": "Computer & IT Fundamentals",
+      "title": "Linux Terminal",
+      "duration": "45–60 min",
+      "explanation": "Linux Terminal হলো Computer & IT Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Linux Terminal” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Linux Terminal শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Linux Terminal নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m01l04",
+      "module_id": 1,
+      "module": "Computer & IT Fundamentals",
+      "title": "Networking Basics",
+      "duration": "45–60 min",
+      "explanation": "Networking Basics হলো Computer & IT Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Networking Basics” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Networking Basics শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Networking Basics নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m01l05",
+      "module_id": 1,
+      "module": "Computer & IT Fundamentals",
+      "title": "Git & GitHub",
+      "duration": "45–60 min",
+      "explanation": "Git & GitHub হলো Computer & IT Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Git & GitHub” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Git & GitHub শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Git & GitHub নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m02l01",
+      "module_id": 2,
+      "module": "Programming Academy",
+      "title": "Python Fundamentals",
+      "duration": "45–60 min",
+      "explanation": "Python Fundamentals হলো Programming Academy শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Python Fundamentals” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Python Fundamentals শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Python Fundamentals নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m02l02",
+      "module_id": 2,
+      "module": "Programming Academy",
+      "title": "Bash Scripting",
+      "duration": "45–60 min",
+      "explanation": "Bash Scripting হলো Programming Academy শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Bash Scripting” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Bash Scripting শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Bash Scripting নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m02l03",
+      "module_id": 2,
+      "module": "Programming Academy",
+      "title": "JavaScript Essentials",
+      "duration": "45–60 min",
+      "explanation": "JavaScript Essentials হলো Programming Academy শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “JavaScript Essentials” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "JavaScript Essentials শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "JavaScript Essentials নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m02l04",
+      "module_id": 2,
+      "module": "Programming Academy",
+      "title": "TypeScript Basics",
+      "duration": "45–60 min",
+      "explanation": "TypeScript Basics হলো Programming Academy শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “TypeScript Basics” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "TypeScript Basics শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "TypeScript Basics নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m02l05",
+      "module_id": 2,
+      "module": "Programming Academy",
+      "title": "SQL & Databases",
+      "duration": "45–60 min",
+      "explanation": "SQL & Databases হলো Programming Academy শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “SQL & Databases” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "SQL & Databases শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "SQL & Databases নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m03l01",
+      "module_id": 3,
+      "module": "Cryptography",
+      "title": "Hash Functions",
+      "duration": "45–60 min",
+      "explanation": "Hash Functions হলো Cryptography শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Hash Functions” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Hash Functions শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Hash Functions নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m03l02",
+      "module_id": 3,
+      "module": "Cryptography",
+      "title": "Symmetric & Asymmetric Encryption",
+      "duration": "45–60 min",
+      "explanation": "Symmetric & Asymmetric Encryption হলো Cryptography শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Symmetric & Asymmetric Encryption” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Symmetric & Asymmetric Encryption শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Symmetric & Asymmetric Encryption নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m03l03",
+      "module_id": 3,
+      "module": "Cryptography",
+      "title": "Digital Signatures",
+      "duration": "45–60 min",
+      "explanation": "Digital Signatures হলো Cryptography শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Digital Signatures” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Digital Signatures শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Digital Signatures নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m03l04",
+      "module_id": 3,
+      "module": "Cryptography",
+      "title": "Merkle Trees",
+      "duration": "45–60 min",
+      "explanation": "Merkle Trees হলো Cryptography শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Merkle Trees” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Merkle Trees শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Merkle Trees নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m03l05",
+      "module_id": 3,
+      "module": "Cryptography",
+      "title": "Key Management",
+      "duration": "45–60 min",
+      "explanation": "Key Management হলো Cryptography শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Key Management” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Key Management শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Key Management নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m04l01",
+      "module_id": 4,
+      "module": "Web & API Security",
+      "title": "HTTP & Sessions",
+      "duration": "45–60 min",
+      "explanation": "HTTP & Sessions হলো Web & API Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “HTTP & Sessions” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "HTTP & Sessions শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "HTTP & Sessions নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m04l02",
+      "module_id": 4,
+      "module": "Web & API Security",
+      "title": "OWASP Top 10 Overview",
+      "duration": "45–60 min",
+      "explanation": "OWASP Top 10 Overview হলো Web & API Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “OWASP Top 10 Overview” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "OWASP Top 10 Overview শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "OWASP Top 10 Overview নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m04l03",
+      "module_id": 4,
+      "module": "Web & API Security",
+      "title": "Injection & XSS",
+      "duration": "45–60 min",
+      "explanation": "Injection & XSS হলো Web & API Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Injection & XSS” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Injection & XSS শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Injection & XSS নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m04l04",
+      "module_id": 4,
+      "module": "Web & API Security",
+      "title": "API Security & IDOR",
+      "duration": "45–60 min",
+      "explanation": "API Security & IDOR হলো Web & API Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “API Security & IDOR” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "API Security & IDOR শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "API Security & IDOR নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m04l05",
+      "module_id": 4,
+      "module": "Web & API Security",
+      "title": "Burp Suite Fundamentals",
+      "duration": "45–60 min",
+      "explanation": "Burp Suite Fundamentals হলো Web & API Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Burp Suite Fundamentals” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Burp Suite Fundamentals শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Burp Suite Fundamentals নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m05l01",
+      "module_id": 5,
+      "module": "Blockchain Fundamentals",
+      "title": "Blockchain Architecture",
+      "duration": "45–60 min",
+      "explanation": "Blockchain Architecture হলো Blockchain Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Blockchain Architecture” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Blockchain Architecture শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Blockchain Architecture নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m05l02",
+      "module_id": 5,
+      "module": "Blockchain Fundamentals",
+      "title": "Ethereum Accounts & Transactions",
+      "duration": "45–60 min",
+      "explanation": "Ethereum Accounts & Transactions হলো Blockchain Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Ethereum Accounts & Transactions” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Ethereum Accounts & Transactions শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Ethereum Accounts & Transactions নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m05l03",
+      "module_id": 5,
+      "module": "Blockchain Fundamentals",
+      "title": "EVM Execution",
+      "duration": "45–60 min",
+      "explanation": "EVM Execution হলো Blockchain Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “EVM Execution” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "EVM Execution শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "EVM Execution নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m05l04",
+      "module_id": 5,
+      "module": "Blockchain Fundamentals",
+      "title": "Gas, Storage & Memory",
+      "duration": "45–60 min",
+      "explanation": "Gas, Storage & Memory হলো Blockchain Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Gas, Storage & Memory” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Gas, Storage & Memory শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Gas, Storage & Memory নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m05l05",
+      "module_id": 5,
+      "module": "Blockchain Fundamentals",
+      "title": "RPC, Events & ABI",
+      "duration": "45–60 min",
+      "explanation": "RPC, Events & ABI হলো Blockchain Fundamentals শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “RPC, Events & ABI” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "RPC, Events & ABI শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "RPC, Events & ABI নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m06l01",
+      "module_id": 6,
+      "module": "Solidity Development",
+      "title": "Solidity Basics",
+      "duration": "45–60 min",
+      "explanation": "Solidity Basics হলো Solidity Development শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Solidity Basics” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Solidity Basics শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Solidity Basics নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m06l02",
+      "module_id": 6,
+      "module": "Solidity Development",
+      "title": "Contract State & Functions",
+      "duration": "45–60 min",
+      "explanation": "Contract State & Functions হলো Solidity Development শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Contract State & Functions” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Contract State & Functions শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Contract State & Functions নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m06l03",
+      "module_id": 6,
+      "module": "Solidity Development",
+      "title": "Token Standards",
+      "duration": "45–60 min",
+      "explanation": "Token Standards হলো Solidity Development শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Token Standards” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Token Standards শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Token Standards নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m06l04",
+      "module_id": 6,
+      "module": "Solidity Development",
+      "title": "Delegatecall & Proxies",
+      "duration": "45–60 min",
+      "explanation": "Delegatecall & Proxies হলো Solidity Development শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Delegatecall & Proxies” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Delegatecall & Proxies শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Delegatecall & Proxies নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m06l05",
+      "module_id": 6,
+      "module": "Solidity Development",
+      "title": "Yul & Deployment",
+      "duration": "45–60 min",
+      "explanation": "Yul & Deployment হলো Solidity Development শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Yul & Deployment” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Yul & Deployment শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Yul & Deployment নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m07l01",
+      "module_id": 7,
+      "module": "DeFi Security",
+      "title": "AMM & DEX Mechanics",
+      "duration": "45–60 min",
+      "explanation": "AMM & DEX Mechanics হলো DeFi Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “AMM & DEX Mechanics” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "AMM & DEX Mechanics শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "AMM & DEX Mechanics নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m07l02",
+      "module_id": 7,
+      "module": "DeFi Security",
+      "title": "Lending & Liquidation",
+      "duration": "45–60 min",
+      "explanation": "Lending & Liquidation হলো DeFi Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Lending & Liquidation” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Lending & Liquidation শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Lending & Liquidation নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m07l03",
+      "module_id": 7,
+      "module": "DeFi Security",
+      "title": "Oracle Design",
+      "duration": "45–60 min",
+      "explanation": "Oracle Design হলো DeFi Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Oracle Design” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Oracle Design শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Oracle Design নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m07l04",
+      "module_id": 7,
+      "module": "DeFi Security",
+      "title": "Stablecoins & Bridges",
+      "duration": "45–60 min",
+      "explanation": "Stablecoins & Bridges হলো DeFi Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Stablecoins & Bridges” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Stablecoins & Bridges শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Stablecoins & Bridges নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m07l05",
+      "module_id": 7,
+      "module": "DeFi Security",
+      "title": "Governance & MEV",
+      "duration": "45–60 min",
+      "explanation": "Governance & MEV হলো DeFi Security শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Governance & MEV” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Governance & MEV শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Governance & MEV নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m08l01",
+      "module_id": 8,
+      "module": "Smart Contract Vulnerabilities",
+      "title": "Reentrancy",
+      "duration": "45–60 min",
+      "explanation": "Reentrancy হলো Smart Contract Vulnerabilities শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Reentrancy” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Reentrancy শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Reentrancy নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m08l02",
+      "module_id": 8,
+      "module": "Smart Contract Vulnerabilities",
+      "title": "Access Control",
+      "duration": "45–60 min",
+      "explanation": "Access Control হলো Smart Contract Vulnerabilities শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Access Control” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Access Control শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Access Control নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m08l03",
+      "module_id": 8,
+      "module": "Smart Contract Vulnerabilities",
+      "title": "Arithmetic & Precision",
+      "duration": "45–60 min",
+      "explanation": "Arithmetic & Precision হলো Smart Contract Vulnerabilities শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Arithmetic & Precision” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Arithmetic & Precision শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Arithmetic & Precision নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m08l04",
+      "module_id": 8,
+      "module": "Smart Contract Vulnerabilities",
+      "title": "Signature & Replay Issues",
+      "duration": "45–60 min",
+      "explanation": "Signature & Replay Issues হলো Smart Contract Vulnerabilities শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Signature & Replay Issues” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Signature & Replay Issues শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Signature & Replay Issues নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m08l05",
+      "module_id": 8,
+      "module": "Smart Contract Vulnerabilities",
+      "title": "Logic & Economic Flaws",
+      "duration": "45–60 min",
+      "explanation": "Logic & Economic Flaws হলো Smart Contract Vulnerabilities শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Logic & Economic Flaws” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Logic & Economic Flaws শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Logic & Economic Flaws নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m09l01",
+      "module_id": 9,
+      "module": "Security Testing Tools",
+      "title": "Foundry Basics",
+      "duration": "45–60 min",
+      "explanation": "Foundry Basics হলো Security Testing Tools শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Foundry Basics” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Foundry Basics শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Foundry Basics নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m09l02",
+      "module_id": 9,
+      "module": "Security Testing Tools",
+      "title": "Static Analysis with Slither",
+      "duration": "45–60 min",
+      "explanation": "Static Analysis with Slither হলো Security Testing Tools শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Static Analysis with Slither” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Static Analysis with Slither শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Static Analysis with Slither নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m09l03",
+      "module_id": 9,
+      "module": "Security Testing Tools",
+      "title": "Unit & Fuzz Testing",
+      "duration": "45–60 min",
+      "explanation": "Unit & Fuzz Testing হলো Security Testing Tools শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Unit & Fuzz Testing” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Unit & Fuzz Testing শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Unit & Fuzz Testing নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m09l04",
+      "module_id": 9,
+      "module": "Security Testing Tools",
+      "title": "Invariant Testing",
+      "duration": "45–60 min",
+      "explanation": "Invariant Testing হলো Security Testing Tools শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Invariant Testing” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Invariant Testing শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Invariant Testing নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m09l05",
+      "module_id": 9,
+      "module": "Security Testing Tools",
+      "title": "Formal Verification Concepts",
+      "duration": "45–60 min",
+      "explanation": "Formal Verification Concepts হলো Security Testing Tools শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Formal Verification Concepts” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Formal Verification Concepts শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Formal Verification Concepts নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m10l01",
+      "module_id": 10,
+      "module": "Advanced Ecosystems",
+      "title": "Rust Fundamentals",
+      "duration": "45–60 min",
+      "explanation": "Rust Fundamentals হলো Advanced Ecosystems শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Rust Fundamentals” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Rust Fundamentals শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Rust Fundamentals নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m10l02",
+      "module_id": 10,
+      "module": "Advanced Ecosystems",
+      "title": "Solana Architecture",
+      "duration": "45–60 min",
+      "explanation": "Solana Architecture হলো Advanced Ecosystems শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Solana Architecture” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Solana Architecture শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Solana Architecture নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m10l03",
+      "module_id": 10,
+      "module": "Advanced Ecosystems",
+      "title": "Solana Program Security",
+      "duration": "45–60 min",
+      "explanation": "Solana Program Security হলো Advanced Ecosystems শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Solana Program Security” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Solana Program Security শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Solana Program Security নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m10l04",
+      "module_id": 10,
+      "module": "Advanced Ecosystems",
+      "title": "Move Language",
+      "duration": "45–60 min",
+      "explanation": "Move Language হলো Advanced Ecosystems শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Move Language” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Move Language শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Move Language নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m10l05",
+      "module_id": 10,
+      "module": "Advanced Ecosystems",
+      "title": "Cross-chain Security",
+      "duration": "45–60 min",
+      "explanation": "Cross-chain Security হলো Advanced Ecosystems শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Cross-chain Security” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Cross-chain Security শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Cross-chain Security নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m11l01",
+      "module_id": 11,
+      "module": "Auditing & Reporting",
+      "title": "Audit Methodology",
+      "duration": "45–60 min",
+      "explanation": "Audit Methodology হলো Auditing & Reporting শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Audit Methodology” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Audit Methodology শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Audit Methodology নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m11l02",
+      "module_id": 11,
+      "module": "Auditing & Reporting",
+      "title": "Threat Modeling",
+      "duration": "45–60 min",
+      "explanation": "Threat Modeling হলো Auditing & Reporting শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Threat Modeling” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Threat Modeling শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Threat Modeling নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m11l03",
+      "module_id": 11,
+      "module": "Auditing & Reporting",
+      "title": "Proof of Concept",
+      "duration": "45–60 min",
+      "explanation": "Proof of Concept হলো Auditing & Reporting শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Proof of Concept” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Proof of Concept শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Proof of Concept নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m11l04",
+      "module_id": 11,
+      "module": "Auditing & Reporting",
+      "title": "Severity & Triage",
+      "duration": "45–60 min",
+      "explanation": "Severity & Triage হলো Auditing & Reporting শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Severity & Triage” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Severity & Triage শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Severity & Triage নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m11l05",
+      "module_id": 11,
+      "module": "Auditing & Reporting",
+      "title": "Professional Audit Reports",
+      "duration": "45–60 min",
+      "explanation": "Professional Audit Reports হলো Auditing & Reporting শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Professional Audit Reports” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Professional Audit Reports শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Professional Audit Reports নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m12l01",
+      "module_id": 12,
+      "module": "Bug Bounty & Career",
+      "title": "Scope & Rules of Engagement",
+      "duration": "45–60 min",
+      "explanation": "Scope & Rules of Engagement হলো Bug Bounty & Career শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Scope & Rules of Engagement” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Scope & Rules of Engagement শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Scope & Rules of Engagement নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m12l02",
+      "module_id": 12,
+      "module": "Bug Bounty & Career",
+      "title": "Finding Validation",
+      "duration": "45–60 min",
+      "explanation": "Finding Validation হলো Bug Bounty & Career শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Finding Validation” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Finding Validation শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Finding Validation নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m12l03",
+      "module_id": 12,
+      "module": "Bug Bounty & Career",
+      "title": "Responsible Disclosure",
+      "duration": "45–60 min",
+      "explanation": "Responsible Disclosure হলো Bug Bounty & Career শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Responsible Disclosure” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Responsible Disclosure শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Responsible Disclosure নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m12l04",
+      "module_id": 12,
+      "module": "Bug Bounty & Career",
+      "title": "Portfolio & Write-ups",
+      "duration": "45–60 min",
+      "explanation": "Portfolio & Write-ups হলো Bug Bounty & Career শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Portfolio & Write-ups” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Portfolio & Write-ups শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Portfolio & Write-ups নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    },
+    {
+      "id": "m12l05",
+      "module_id": 12,
+      "module": "Bug Bounty & Career",
+      "title": "Career & Interview Preparation",
+      "duration": "45–60 min",
+      "explanation": "Career & Interview Preparation হলো Bug Bounty & Career শেখার একটি গুরুত্বপূর্ণ অংশ। এই পাঠে মূল ধারণা, কাজের পদ্ধতি, সম্ভাব্য ঝুঁকি এবং নিরাপদ implementation বোঝানো হবে। প্রথমে terminology শিখবে, তারপর ছোট উদাহরণ বিশ্লেষণ করবে, শেষে নিজের ভাষায় সিদ্ধান্ত লিখবে।",
+      "examples": [
+        {
+          "title": "Concept map",
+          "description": "Draw the data flow and identify the trust boundaries."
+        },
+        {
+          "title": "Safe code review",
+          "description": "Inspect a small example and mark assumptions, inputs and outputs."
+        },
+        {
+          "title": "Local lab",
+          "description": "Reproduce the concept in an isolated local environment using dummy data."
+        },
+        {
+          "title": "Defensive fix",
+          "description": "Apply a mitigation and explain why it reduces the risk."
+        },
+        {
+          "title": "Verification",
+          "description": "Write a test that demonstrates the expected secure behaviour."
+        }
+      ],
+      "code": "// Safe learning template\n// 1) Define the expected behaviour.\n// 2) Use dummy data in a local lab.\n// 3) Add an assertion for the secure outcome.\n\nfunction validateInput(value) {\n  if (typeof value !== 'string' || value.length > 128) {\n    throw new Error('Invalid input');\n  }\n  return value.trim();\n}",
+      "practice": "নিজের local practice environment-এ “Career & Interview Preparation” সম্পর্কিত একটি ছোট exercise করো। ইনপুট, প্রত্যাশিত ফলাফল এবং নিরাপদ আচরণ লিখে রাখো। বাস্তব তৃতীয় পক্ষের সিস্টেমে পরীক্ষা করবে না।",
+      "quiz": [
+        {
+          "q": "Career & Interview Preparation শেখার প্রথম ধাপ কোনটি?",
+          "options": [
+            "মূল ধারণা ও threat model বোঝা",
+            "অনুমতি ছাড়া production পরীক্ষা",
+            "প্রমাণ ছাড়া vulnerability দাবি",
+            "সব error উপেক্ষা"
+          ],
+          "answer": 0,
+          "why": "প্রথমে ধারণা, scope ও সম্ভাব্য ঝুঁকি বুঝতে হয়।"
+        },
+        {
+          "q": "নিরাপদ practice কোথায় করা উচিত?",
+          "options": [
+            "অনুমোদিত local lab",
+            "অপরিচিত production server",
+            "অন্যের wallet",
+            "যেকোনো public API"
+          ],
+          "answer": 0,
+          "why": "শুধু নিজের বা স্পষ্ট অনুমোদিত environment-এ পরীক্ষা করা উচিত।"
+        }
+      ],
+      "project": "Career & Interview Preparation নিয়ে একটি ছোট local demonstration তৈরি করো। README-তে objective, setup, test result, limitation এবং mitigation লিখবে।"
+    }
+  ]
+}
