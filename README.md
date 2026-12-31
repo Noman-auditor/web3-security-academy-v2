@@ -67,3 +67,4 @@ This is an educational MVP, not a production-hardened SaaS or a formal security 
 The Solidity playground only edits text and runs lightweight browser-side keyword checks; it does not compile or execute submitted code. Labs are fixed fictional multiple-choice exercises and do not connect to a blockchain, wallet, RPC endpoint or external target. Certificates are locally generated printable completion records, not externally accredited credentials. AI tutor output may be inaccurate; verify security-critical conclusions independently.
 
 Practice only on contracts, wallets, systems and environments you own or have explicit written permission to test.
+# Cyber-Security-
