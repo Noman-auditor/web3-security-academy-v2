@@ -1,19 +1,41 @@
 import os, json, sqlite3, hashlib, hmac, secrets, time, base64, re, urllib.request
 from pathlib import Path
+from contextlib import contextmanager
+
+try:
+ import psycopg
+ from psycopg.rows import dict_row
+except ImportError:
+ psycopg = None
+ dict_row = None
 from typing import Optional
 from fastapi import FastAPI, HTTPException, Depends, Header
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, EmailStr
+from pydantic import BaseModel, Field
 
 BASE = Path(__file__).resolve().parent
+DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
 DB = Path(os.getenv('DATABASE_PATH', str(BASE/'data'/'academy.db')))
+USE_POSTGRES = DATABASE_URL.startswith(('postgres://', 'postgresql://'))
 CURRICULUM = BASE/'data'/'curriculum.json'
-SECRET = os.getenv('ACADEMY_SECRET', 'CHANGE_THIS_SECRET_BEFORE_DEPLOYMENT').encode()
+# Vercel/serverless deployments must provide stable secrets explicitly.
+if os.getenv('VERCEL') and not os.getenv('ACADEMY_SECRET'):
+ raise RuntimeError('Set ACADEMY_SECRET in deployment environment variables.')
+SECRET = os.getenv('ACADEMY_SECRET', 'LOCAL_ONLY_CHANGE_THIS_SECRET').encode()
 ADMIN_EMAIL = os.getenv('ADMIN_EMAIL', 'admin@academy.local').lower()
 ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD', 'ChangeMe123!')
-app = FastAPI(title='Web3 Security Academy API', version='2.0.0')
+app = FastAPI(title='Web3 Security Academy API', version='2.1.0')
 app.mount('/static', StaticFiles(directory=str(BASE/'app'/'static')), name='static')
+
+@app.middleware('http')
+async def security_headers(request, call_next):
+ response = await call_next(request)
+ response.headers['X-Content-Type-Options'] = 'nosniff'
+ response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+ response.headers['X-Frame-Options'] = 'DENY'
+ response.headers['Permissions-Policy'] = 'camera=(), microphone=(), geolocation=()'
+ return response
 
 LABS = [
  {'id':'access-control','title':'Access Control Review','level':'Beginner','scenario':'একটি কাল্পনিক vault contract-এ withdraw() ফাংশন আছে। কোন প্রশ্নগুলো audit-এ আগে যাচাই করবে?','options':['শুধু UI-এর রং','কোন account call করতে পারে এবং ownership কীভাবে বদলায়','Token logo','Website-এর font'],'answer':1,'why':'Access-control audit-এ caller authorization, ownership transfer এবং privileged path যাচাই করা হয়।'},
@@ -37,8 +59,34 @@ class LabAnswer(BaseModel): answer: int=Field(ge=0,le=20)
 class TutorQuestion(BaseModel): question: str=Field(min_length=3,max_length=2000)
 
 
+class SQLConnection:
+ def __init__(self, raw, postgres=False): self.raw=raw; self.postgres=postgres
+ def execute(self, sql, params=()):
+  if self.postgres: sql=sql.replace('?', '%s')
+  return self.raw.execute(sql, params)
+
+@contextmanager
 def conn():
- DB.parent.mkdir(parents=True,exist_ok=True); c=sqlite3.connect(DB); c.row_factory=sqlite3.Row; return c
+ """Use managed PostgreSQL in production; SQLite remains for local development."""
+ if USE_POSTGRES:
+  if psycopg is None:
+   raise RuntimeError('PostgreSQL configured but psycopg is not installed.')
+  c=psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=10)
+ else:
+  DB.parent.mkdir(parents=True,exist_ok=True)
+  c=sqlite3.connect(DB, timeout=20)
+  c.row_factory=sqlite3.Row
+ try:
+  if not USE_POSTGRES:
+   c.execute('PRAGMA foreign_keys=ON')
+   c.execute('PRAGMA busy_timeout=20000')
+  yield SQLConnection(c, USE_POSTGRES)
+  c.commit()
+ except Exception:
+  c.rollback()
+  raise
+ finally:
+  c.close()
 def hash_pw(pw,salt=None):
  salt=salt or secrets.token_bytes(16); return salt.hex()+':'+hashlib.pbkdf2_hmac('sha256',pw.encode(),salt,310000).hex()
 def verify_pw(pw,stored):
@@ -46,14 +94,19 @@ def verify_pw(pw,stored):
   salt,digest=stored.split(':'); actual=hashlib.pbkdf2_hmac('sha256',pw.encode(),bytes.fromhex(salt),310000).hex(); return hmac.compare_digest(actual,digest)
  except Exception:return False
 def make_token(u):
- payload=f"{u['id']}:{u['role']}:{int(time.time())+86400}"; sig=hmac.new(SECRET,payload.encode(),hashlib.sha256).hexdigest(); return base64.urlsafe_b64encode((payload+':'+sig).encode()).decode().rstrip('=')
+ with conn() as c: row=c.execute('SELECT password_hash FROM users WHERE id=?',(u['id'],)).fetchone()
+ if not row: raise HTTPException(401,'Account not found')
+ password_version=hashlib.sha256(row['password_hash'].encode()).hexdigest()[:16]
+ payload=f"{u['id']}:{u['role']}:{int(time.time())+86400}:{password_version}"
+ sig=hmac.new(SECRET,payload.encode(),hashlib.sha256).hexdigest()
+ return base64.urlsafe_b64encode((payload+':'+sig).encode()).decode().rstrip('=')
 def current_user(authorization:Optional[str]=Header(default=None)):
  if not authorization or not authorization.startswith('Bearer '):raise HTTPException(401,'Login required')
  try:
-  raw=base64.urlsafe_b64decode(authorization[7:]+'='*(-len(authorization[7:])%4)).decode(); uid,role,exp,sig=raw.split(':'); payload=f'{uid}:{role}:{exp}'
-  if not hmac.compare_digest(sig,hmac.new(SECRET,payload.encode(),hashlib.sha256).hexdigest()) or int(exp)<time.time():raise ValueError()
+  raw=base64.urlsafe_b64decode(authorization[7:]+'='*(-len(authorization[7:])%4)).decode(); uid,role,exp,password_version,sig=raw.split(':'); payload=f'{uid}:{role}:{exp}:{password_version}'
+  if not hmac.compare_digest(sig,hmac.new(SECRET,payload.encode(),hashlib.sha256).hexdigest()) or int(exp)<=time.time():raise ValueError()
   with conn() as c:u=c.execute('SELECT id,name,email,role,password_hash FROM users WHERE id=?',(int(uid),)).fetchone()
-  if not u or u['role']!=role:raise ValueError()
+  if not u or u['role']!=role or not hmac.compare_digest(password_version,hashlib.sha256(u['password_hash'].encode()).hexdigest()[:16]):raise ValueError()
   return dict(u)
  except Exception:raise HTTPException(401,'Invalid or expired session')
 def admin_only(u=Depends(current_user)):
@@ -72,25 +125,85 @@ def audit(uid,action,detail=''):
  with conn() as c:c.execute('INSERT INTO audit_logs(user_id,action,detail) VALUES(?,?,?)',(uid,action,detail[:500]))
 def init_db():
  with conn() as c:
-  c.execute('''CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'student',created_at TEXT DEFAULT CURRENT_TIMESTAMP)''')
-  c.execute('''CREATE TABLE IF NOT EXISTS progress(user_id INTEGER NOT NULL,lesson_id TEXT NOT NULL,completed INTEGER DEFAULT 0,score INTEGER,updated_at TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(user_id,lesson_id))''')
-  c.execute('''CREATE TABLE IF NOT EXISTS lesson_overrides(lesson_id TEXT PRIMARY KEY,title TEXT,explanation TEXT,practice TEXT,project TEXT)''')
-  c.execute('''CREATE TABLE IF NOT EXISTS lab_attempts(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL,lab_id TEXT NOT NULL,correct INTEGER NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP)''')
-  c.execute('''CREATE TABLE IF NOT EXISTS audit_logs(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,action TEXT NOT NULL,detail TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)''')
-  if not c.execute('SELECT id FROM users WHERE email=?',(ADMIN_EMAIL,)).fetchone():c.execute('INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?)',('Academy Admin',ADMIN_EMAIL,hash_pw(ADMIN_PASSWORD),'admin'))
+  if USE_POSTGRES:
+   c.execute('''CREATE TABLE IF NOT EXISTS users(id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,name TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'student',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)''')
+   c.execute('''CREATE TABLE IF NOT EXISTS progress(user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,lesson_id TEXT NOT NULL,completed INTEGER DEFAULT 0,score INTEGER,updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(user_id,lesson_id))''')
+   c.execute('''CREATE TABLE IF NOT EXISTS lesson_overrides(lesson_id TEXT PRIMARY KEY,title TEXT,explanation TEXT,practice TEXT,project TEXT)''')
+   c.execute('''CREATE TABLE IF NOT EXISTS lab_attempts(id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,lab_id TEXT NOT NULL,correct INTEGER NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)''')
+   c.execute('''CREATE TABLE IF NOT EXISTS audit_logs(id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,user_id BIGINT REFERENCES users(id) ON DELETE SET NULL,action TEXT NOT NULL,detail TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)''')
+  else:
+   c.execute('''CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT NOT NULL,email TEXT UNIQUE NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL DEFAULT 'student',created_at TEXT DEFAULT CURRENT_TIMESTAMP)''')
+   c.execute('''CREATE TABLE IF NOT EXISTS progress(user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,lesson_id TEXT NOT NULL,completed INTEGER DEFAULT 0,score INTEGER,updated_at TEXT DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(user_id,lesson_id))''')
+   c.execute('''CREATE TABLE IF NOT EXISTS lesson_overrides(lesson_id TEXT PRIMARY KEY,title TEXT,explanation TEXT,practice TEXT,project TEXT)''')
+   c.execute('''CREATE TABLE IF NOT EXISTS lab_attempts(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,lab_id TEXT NOT NULL,correct INTEGER NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP)''')
+   c.execute('''CREATE TABLE IF NOT EXISTS audit_logs(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,action TEXT NOT NULL,detail TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)''')
 init_db()
 
 @app.get('/')
 def home():return FileResponse(BASE/'app'/'static'/'index.html')
 @app.get('/api/health')
-def health():return {'status':'ok','version':'2.0.0','service':'Web3 Security Academy'}
+def health():
+ try:
+  with conn() as c:
+   c.execute('SELECT 1').fetchone()
+  lesson_count=len(json.loads(CURRICULUM.read_text(encoding='utf-8')).get('lessons',[]))
+  return {'status':'ok','version':'2.1.0','service':'Web3 Security Academy','database':'connected','database_engine':'postgresql' if USE_POSTGRES else 'sqlite-local','lessons':lesson_count}
+ except Exception:
+  raise HTTPException(503,'Service health check failed')
+@app.get('/api/public/curriculum')
+def public_curriculum():
+    """Read-only public curriculum; learner progress stays in the browser."""
+    d = curriculum()
+    for lesson in d['lessons']:
+        lesson['progress'] = {'completed': False, 'score': None}
+    return d
+
+@app.get('/api/public/labs')
+def public_labs():
+    """Public defensive practice labs. Answers are not returned to clients."""
+    return [{k: v for k, v in lab.items() if k not in ('answer', 'why')} for lab in LABS]
+
+@app.post('/api/public/labs/{lab_id}/submit')
+def public_submit_lab(lab_id: str, b: LabAnswer):
+    lab = next((x for x in LABS if x['id'] == lab_id), None)
+    if not lab:
+        raise HTTPException(404, 'Lab not found')
+    correct = b.answer == lab['answer']
+    return {'correct': correct, 'explanation': lab['why']}
+
+@app.post('/api/public/tutor')
+def public_tutor(b: TutorQuestion):
+    """Public learning assistant endpoint; no account is required."""
+    key = os.getenv('AI_API_KEY')
+    base = os.getenv('AI_BASE_URL', 'https://api.openai.com/v1/chat/completions')
+    model = os.getenv('AI_MODEL', 'gpt-4o-mini')
+    if key:
+        try:
+            payload = json.dumps({'model': model, 'messages': [
+                {'role': 'system', 'content': 'You are a Web3 security educator. Answer in clear Bengali. Keep guidance legal and defensive, limited to owned or explicitly authorized environments.'},
+                {'role': 'user', 'content': b.question}
+            ]}).encode()
+            req = urllib.request.Request(base, data=payload, headers={'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+            with urllib.request.urlopen(req, timeout=25) as res:
+                answer = json.loads(res.read())['choices'][0]['message']['content']
+            return {'answer': answer, 'mode': 'AI provider'}
+        except Exception:
+            pass
+    q = b.question.lower()
+    snippets = [('reentrancy', 'Reentrancy কমাতে Checks-Effects-Interactions pattern অনুসরণ করো এবং adversarial test যোগ করো।'), ('oracle', 'Oracle audit-এ source, freshness, decimals, deviation bounds এবং fallback যাচাই করো।'), ('access', 'Access-control audit-এ least privilege, role transfer, revoke path এবং initializer পরীক্ষা করো।'), ('solidity', 'Solidity security-তে compiler version pin, access control, input validation, unit ও fuzz tests গুরুত্বপূর্ণ।')]
+    answer = next((v for k, v in snippets if k in q), 'প্রথমে threat model লিখো, assets ও trust boundaries চিহ্নিত করো, তারপর code review, unit test ও fuzz test চালাও। শুধু নিজের বা অনুমোদিত test environment-এ practice করবে।')
+    return {'answer': answer, 'mode': 'built-in tutor'}
+
 @app.post('/api/register')
 def register(b:Register):
  email=b.email.strip().lower()
  if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+',email):raise HTTPException(400,'Valid email required')
  try:
-  with conn() as c:cur=c.execute('INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?)',(b.name.strip(),email,hash_pw(b.password),'student'));u={'id':cur.lastrowid,'name':b.name.strip(),'email':email,'role':'student'}
- except sqlite3.IntegrityError:raise HTTPException(409,'Email already registered')
+  with conn() as c:cur=c.execute('INSERT INTO users(name,email,password_hash,role) VALUES(?,?,?,?) RETURNING id',(b.name.strip(),email,hash_pw(b.password),'student'));u={'id':cur.fetchone()['id'],'name':b.name.strip(),'email':email,'role':'student'}
+ except Exception as e:
+  if isinstance(e, sqlite3.IntegrityError) or (USE_POSTGRES and getattr(e, 'sqlstate', None)=='23505'):
+   raise HTTPException(409,'Email already registered')
+  raise
  audit(u['id'],'register');return {'token':make_token(u),'user':u}
 @app.post('/api/login')
 def login(b:Login):
@@ -118,7 +231,7 @@ def save_progress(lesson_id:str,b:dict,u=Depends(current_user)):
  score=b.get('score')
  if score is not None and (not isinstance(score,int) or not 0<=score<=100):raise HTTPException(400,'Invalid score')
  done=1 if b.get('completed') else 0
- with conn() as c:c.execute('''INSERT INTO progress(user_id,lesson_id,completed,score) VALUES(?,?,?,?) ON CONFLICT(user_id,lesson_id) DO UPDATE SET completed=MAX(progress.completed,excluded.completed),score=COALESCE(excluded.score,progress.score),updated_at=CURRENT_TIMESTAMP''',(u['id'],lesson_id,done,score))
+ with conn() as c:c.execute('''INSERT INTO progress(user_id,lesson_id,completed,score) VALUES(?,?,?,?) ON CONFLICT(user_id,lesson_id) DO UPDATE SET completed=CASE WHEN progress.completed > excluded.completed THEN progress.completed ELSE excluded.completed END,score=COALESCE(excluded.score,progress.score),updated_at=CURRENT_TIMESTAMP''',(u['id'],lesson_id,done,score))
  audit(u['id'],'lesson_progress',lesson_id);return {'ok':True}
 @app.get('/api/leaderboard')
 def leaderboard(u=Depends(current_user)):

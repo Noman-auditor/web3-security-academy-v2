@@ -1,0 +1,27 @@
+name: Academy CI
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Python syntax
+        run: python -m py_compile main.py api/index.py scripts/migrate_sqlite_to_postgres.py
+      - name: Frontend syntax
+        run: node --check app/static/app.js
+      - name: Validate curriculum
+        run: python scripts/validate_curriculum.py
